@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplos de React - Versión Simple</title>
+    <!-- React CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel para JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .ejemplo {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .ejemplo h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: #e9ecef;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+        }
+        .tab.active {
+            background: #007bff;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>React - Ejemplos Interactivos</h1>
+        <p>Selecciona una pestaña para ver los ejemplos:</p>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="mostrarTab('jsx')">React vs JSX</div>
+            <div class="tab" onclick="mostrarTab('componentes')">Componentes</div>
+            <div class="tab" onclick="mostrarTab('eventos')">Eventos</div>
+            <div class="tab" onclick="mostrarTab('login')">LoginForm</div>
+        </div>
+
+        <!-- React vs JSX -->
+        <div id="jsx" class="tab-content active">
+            <div class="ejemplo">
+                <h2>React vs JSX - Ejemplos</h2>
+                <div id="jsx-ejemplos"></div>
+            </div>
+        </div>
+
+        <!-- Componentes -->
+        <div id="componentes" class="tab-content">
+            <div class="ejemplo">
+                <h2>Componentes de Clase vs Funcional</h2>
+                <div id="componentes-ejemplos"></div>
+            </div>
+        </div>
+
+        <!-- Eventos -->
+        <div id="eventos" class="tab-content">
+            <div class="ejemplo">
+                <h2>Eventos en React</h2>
+                <div id="eventos-ejemplos"></div>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login" class="tab-content">
+            <div class="ejemplo">
+                <h2>LoginForm - Mini Ejercicio</h2>
+                <div id="login-ejemplo"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Función para cambiar pestañas
+        function mostrarTab(tabName) {
+            // Ocultar todos los contenidos
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar el seleccionado
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // 1. React vs JSX Examples
+        function ReactVsJSX() {
+            const [contador, setContador] = useState(0);
+            
+            return (
+                <div>
+                    <h3>Ejemplo 1: Elemento Simple</h3>
+                    <p>Con JSX: &lt;h1&gt;Hola Mundo&lt;/h1&gt;</p>
+                    <p>Sin JSX: React.createElement('h1', null, 'Hola Mundo')</p>
+                    
+                    <h3>Ejemplo 2: Manejo de Estado</h3>
+                    <p>Contador: {contador}</p>
+                    <button onClick={() => setContador(contador + 1)}>Incrementar</button>
+                    <button onClick={() => setContador(contador - 1)}>Decrementar</button>
+                    
+                    <h3>Ejemplo 3: Props</h3>
+                    <Saludo nombre="Ana" edad={25} />
+                    
+                    <h3>Ejemplo 4: Lista</h3>
+                    <ListaUsuarios usuarios={[
+                        {id: 1, nombre: 'Carlos', email: 'carlos@email.com'},
+                        {id: 2, nombre: 'María', email: 'maria@email.com'}
+                    ]} />
+                </div>
+            );
+        }
+
+        function Saludo({nombre, edad}) {
+            return <p>Hola {nombre}, tienes {edad} años</p>;
+        }
+
+        function ListaUsuarios({usuarios}) {
+            return (
+                <ul>
+                    {usuarios.map(usuario => (
+                        <li key={usuario.id}>{usuario.nombre} - {usuario.email}</li>
+                    ))}
+                </ul>
+            );
+        }
+
+        // 2. Componentes de Clase vs Funcional
+        function ComponentesDemo() {
+            const [contadorFuncional, setContadorFuncional] = useState(0);
+            
+            // Simulación de componente de clase (usando función)
+            function ContadorClase() {
+                const [contador, setContador] = React.useState(0);
+                
+                React.useEffect(() => {
+                    console.log('Componente de clase montado');
+                }, []);
+                
+                return (
+                    <div style={{border: '2px solid blue', padding: '10px', margin: '10px'}}>
+                        <h4>Componente de Clase (Simulado)</h4>
+                        <p>Contador: {contador}</p>
+                        <button onClick={() => setContador(contador + 1)}>+</button>
+                        <button onClick={() => setContador(contador - 1)}>-</button>
+                    </div>
+                );
+            }
+            
+            return (
+                <div>
+                    <div style={{border: '2px solid green', padding: '10px', margin: '10px'}}>
+                        <h4>Componente Funcional</h4>
+                        <p>Contador: {contadorFuncional}</p>
+                        <button onClick={() => setContadorFuncional(contadorFuncional + 1)}>+</button>
+                        <button onClick={() => setContadorFuncional(contadorFuncional - 1)}>-</button>
+                    </div>
+                    
+                    <ContadorClase />
+                    
+                    <div style={{background: '#f0f0f0', padding: '10px', marginTop: '20px'}}>
+                        <h4>Diferencias:</h4>
+                        <ul>
+                            <li>Funcional: Usa hooks (useState, useEffect)</li>
+                            <li>Clase: Usa this.state y métodos de ciclo de vida</li>
+                            <li>Funcional: Más moderno y conciso</li>
+                        </ul>
+                    </div>
+                </div>
+            );
+        }
+
+        // 3. Eventos
+        function EventosDemo() {
+            const [mensaje, setMensaje] = useState('');
+            const [formData, setFormData] = useState({nombre: '', email: ''});
+            const [enviado, setEnviado] = useState(false);
+            
+            return (
+                <div>
+                    <h3>onClick - Evento de Clic</h3>
+                    <button onClick={() => setMensaje('¡Botón presionado!')}>
+                        Presionarme
+                    </button>
+                    <button onClick={() => setMensaje('¡Hola, cielo!')}>
+                        Saludar a cielo
+                    </button>
+                    {mensaje && <p style={{color: 'blue'}}>{mensaje}</p>}
+                    
+                    <h3>onChange - Evento de Cambio</h3>
+                    <input 
+                        type="text"
+                        placeholder="Tu nombre"
+                        value={formData.nombre}
+                        onChange={(e) => setFormData({...formData, nombre: e.target.value})}
+                    />
+                    <p>Valor actual: {formData.nombre}</p>
+                    
+                    <input 
+                        type="email"
+                        placeholder="Tu email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    />
+                    <p>Valor actual: {formData.email}</p>
+                    
+                    <h3>onSubmit - Envío de Formulario</h3>
+                    {enviado ? (
+                        <div class="success">
+                            ¡Formulario enviado con éxito!
+                        </div>
+                    ) : (
+                        <form onSubmit={(e) => {
+                            e.preventDefault();
+                            if (formData.nombre && formData.email) {
+                                setEnviado(true);
+                                setTimeout(() => setEnviado(false), 3000);
+                            }
+                        }}>
+                            <input 
+                                type="text"
+                                placeholder="Nombre (requerido)"
+                                value={formData.nombre}
+                                onChange={(e) => setFormData({...formData, nombre: e.target.value})}
+                                required
+                            />
+                            <input 
+                                type="email"
+                                placeholder="Email (requerido)"
+                                value={formData.email}
+                                onChange={(e) => setFormData({...formData, email: e.target.value})}
+                                required
+                            />
+                            <button type="submit">Enviar Formulario</button>
+                        </form>
+                    )}
+                </div>
+            );
+        }
+
+        // 4. LoginForm
+        function LoginFormDemo() {
+            const [formData, setFormData] = useState({username: '', password: ''});
+            const [errores, setErrores] = useState({});
+            const [isLoggedIn, setIsLoggedIn] = useState(false);
+            const [isLoading, setIsLoading] = useState(false);
+            
+            const validarFormulario = () => {
+                const nuevosErrores = {};
+                
+                if (!formData.username.trim()) {
+                    nuevosErrores.username = 'El nombre de usuario es obligatorio';
+                } else if (formData.username.length < 3) {
+                    nuevosErrores.username = 'Mínimo 3 caracteres';
+                }
+                
+                if (!formData.password.trim()) {
+                    nuevosErrores.password = 'La contraseña es obligatoria';
+                } else if (formData.password.length < 6) {
+                    nuevosErrores.password = 'Mínimo 6 caracteres';
+                }
+                
+                return nuevosErrores;
+            };
+            
+            const manejarSubmit = (e) => {
+                e.preventDefault();
+                
+                const erroresValidacion = validarFormulario();
+                
+                if (Object.keys(erroresValidacion).length > 0) {
+                    setErrores(erroresValidacion);
+                    return;
+                }
+                
+                setIsLoading(true);
+                
+                // Simular llamada a API
+                setTimeout(() => {
+                    setIsLoggedIn(true);
+                    setErrores({});
+                    setIsLoading(false);
+                }, 2000);
+            };
+            
+            const manejarLogout = () => {
+                setIsLoggedIn(false);
+                setFormData({username: '', password: ''});
+            };
+            
+            if (isLoggedIn) {
+                return (
+                    <div class="success">
+                        <h3>¡Bienvenido, {formData.username}!</h3>
+                        <p>Has iniciado sesión correctamente.</p>
+                        <button onClick={manejarLogout} style={{background: '#dc3545'}}>
+                            Cerrar Sesión
+                        </button>
+                    </div>
+                );
+            }
+            
+            return (
+                <form onSubmit={manejarSubmit} style={{maxWidth: '400px', margin: '0 auto'}}>
+                    <div style={{marginBottom: '15px'}}>
+                        <label>Nombre de Usuario:</label>
+                        <input
+                            type="text"
+                            value={formData.username}
+                            onChange={(e) => setFormData({...formData, username: e.target.value})}
+                            placeholder="Ingresa tu usuario"
+                            style={{border: errores.username ? '2px solid red' : '1px solid #ddd'}}
+                        />
+                        {errores.username && <span class="error">{errores.username}</span>}
+                    </div>
+                    
+                    <div style={{marginBottom: '15px'}}>
+                        <label>Contraseña:</label>
+                        <input
+                            type="password"
+                            value={formData.password}
+                            onChange={(e) => setFormData({...formData, password: e.target.value})}
+                            placeholder="Ingresa tu contraseña"
+                            style={{border: errores.password ? '2px solid red' : '1px solid #ddd'}}
+                        />
+                        {errores.password && <span class="error">{errores.password}</span>}
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        disabled={isLoading}
+                        style={{background: isLoading ? '#6c757d' : '#007bff', width: '100%'}}
+                    >
+                        {isLoading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
+                    </button>
+                </form>
+            );
+        }
+
+        // Renderizar los componentes
+        ReactDOM.render(<ReactVsJSX />, document.getElementById('jsx-ejemplos'));
+        ReactDOM.render(<ComponentesDemo />, document.getElementById('componentes-ejemplos'));
+        ReactDOM.render(<EventosDemo />, document.getElementById('eventos-ejemplos'));
+        ReactDOM.render(<LoginFormDemo />, document.getElementById('login-ejemplo'));
+    </script>
+</body>
+</html>
